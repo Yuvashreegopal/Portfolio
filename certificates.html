@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Certificates — Yuvashree G</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html#home">YG<span>.</span></a>
+    <div class="nav-links">
+      <a href="index.html#home">Home</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="index.html#education">Education</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="certificates.html">Certifications</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+    <div class="nav-right">
+      <div class="theme-toggle">
+        <button class="theme-btn" data-t="light" title="Light mode">☀</button>
+        <button class="theme-btn active" data-t="auto" title="Auto mode">⬤</button>
+        <button class="theme-btn" data-t="dark" title="Dark mode">☽</button>
+      </div>
+      <button class="hamburger" id="ham" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mob-menu">
+  <a href="index.html#home" onclick="closeMob()">Home</a>
+  <a href="index.html#skills" onclick="closeMob()">Skills</a>
+  <a href="index.html#education" onclick="closeMob()">Education</a>
+  <a href="index.html#projects" onclick="closeMob()">Projects</a>
+  <a href="certificates.html" onclick="closeMob()">Certifications</a>
+  <a href="index.html#contact" onclick="closeMob()">Contact</a>
+</div>
+
+<!-- CERTIFICATES -->
+<section id="certifications" style="min-height:80vh;padding-top:7rem;">
+  <div class="section-inner">
+    <p class="section-label">Achievements</p>
+    <h1 class="section-title section-line">Certificates</h1>
+    <p style="color:var(--text2);margin-bottom:2rem;">Select a certificate to view or verify it.</p>
+    <div class="cert-grid" id="cert-grid"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Crafted with care by Yuvashree G · Vellore, India</p>
+</footer>
+
+<script src="certificates.js"></script>
+<script>
+const html = document.documentElement;
+
+document.querySelectorAll('.theme-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const t = btn.dataset.t;
+    html.dataset.theme = t;
+    document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    localStorage.setItem('theme', t);
+  });
+});
+
+const saved = localStorage.getItem('theme');
+if(saved) {
+  html.dataset.theme = saved;
+  document.querySelectorAll('.theme-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.t === saved);
+  });
+}
+
+const ham = document.getElementById('ham');
+const mob = document.getElementById('mob-menu');
+ham.addEventListener('click', () => mob.classList.toggle('open'));
+function closeMob() { mob.classList.remove('open'); }
+
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold: 0.1});
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
